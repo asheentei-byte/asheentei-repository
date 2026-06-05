@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    padding:30px;
+    color:#222;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+}
+
+/* ======================
+   NAVIGATION
+====================== */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.nav-links{
+    display:flex;
+    gap:40px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-size:18px;
+}
+
+.nav-links a:hover{
+    color:#0077ff;
+}
+
+/* ======================
+   HERO SECTION
+====================== */
+.hero-card{
+    background:#fff;
+    border-radius:25px;
+    padding:35px;
+    display:flex;
+    gap:50px;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.profile-image img{
+    width:380px;
+    height:520px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+.hero-content{
+    flex:1;
+}
+
+.tag{
+    color:#777;
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:15px;
+}
+
+.hero-content h1{
+    font-size:64px;
+    margin-bottom:20px;
+}
+
+.intro{
+    font-size:24px;
+    color:#555;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+.bio-title{
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.bio-text{
+    font-size:18px;
+    color:#444;
+    line-height:1.8;
+}
+
+/* ======================
+   SPOTLIGHT SECTION
+====================== */
+.spotlight-section{
+    margin-top:60px;
+}
+
+.spotlight-title{
+    font-size:42px;
+    margin-bottom:25px;
+}
+
+.spotlight-title span{
+    color:#777;
+    font-weight:normal;
+}
+
+.spotlight-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr 1fr;
+    gap:25px;
+}
+
+.card{
+    background:#fff;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+/* Form */
+.form-card label{
+    display:block;
+    margin-top:12px;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.form-card textarea{
+    height:80px;
+    resize:none;
+}
+
+.form-card h4{
+    margin-top:20px;
+    margin-bottom:10px;
+}
+
+.form-card button{
+    margin-top:15px;
+    padding:12px 20px;
+    border:none;
+    background:#111;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.small-title{
+    color:#666;
+    margin-bottom:15px;
+}
+
+.project-card h3{
+    font-size:46px;
+    margin-bottom:20px;
+    line-height:1.2;
+}
+
+.project-card p{
+    line-height:1.8;
+    color:#444;
+    font-size:20px;
+}
+
+.slider-nav{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    margin-top:40px;
+}
+
+.slider-nav button{
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    background:#f1f1f1;
+    font-size:22px;
+    cursor:pointer;
+}
+
+/* Contact */
+.contact-card h3{
+    font-size:48px;
+    margin:20px 0 40px;
+}
+
+.contact-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:30px;
+    font-size:24px;
+}
+
+/* ======================
+   CREDENTIALS
+====================== */
+.bottom-section{
+    display:grid;
+    grid-template-columns:1fr 1.7fr;
+    gap:25px;
+    margin-top:30px;
+}
+
+.bottom-card{
+    background:#fff;
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.bottom-card h2{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.skills-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.skills-tags span{
+    background:#f3f3f3;
+    padding:12px 20px;
+    border-radius:50px;
+}
+
+.credentials-card hr{
+    margin:25px 0;
+    border:none;
+    border-top:1px solid #ddd;
+}
+
+.credentials-card h4{
+    margin-bottom:20px;
+}
+
+.certifications{
+    display:flex;
+    gap:20px;
+}
+
+.cert-card{
+    width:100px;
+    height:100px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.cert-card img{
+    width:90%;
+}
+
+/* Feedback */
+.feedback-card p{
+    margin-bottom:20px;
+    color:#666;
+}
+
+.feedback-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-bottom:15px;
+}
+
+.feedback-card input,
+.feedback-card textarea,
+.feedback-card select{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.feedback-card textarea{
+    height:130px;
+    resize:none;
+}
+
+.feedback-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:20px;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.rating-group{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.feedback-footer button{
+    padding:14px 25px;
+    border:none;
+    background:#555;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* ======================
+   FOOTER
+====================== */
+.footer{
+    margin-top:25px;
+    background:#fff;
+    border-radius:20px;
+    padding:25px 35px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.footer-left h3{
+    margin-bottom:10px;
+}
+
+.footer-left p{
+    color:#666;
+}
+
+.footer-right{
+    display:flex;
+    gap:40px;
+}
+
+.footer-right a{
+    text-decoration:none;
+    color:#333;
+    font-size:20px;
+}
+
+/* ======================
+   RESPONSIVE
+====================== */
+@media(max-width:1100px){
+
+    .hero-card{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .profile-image img{
+        width:100%;
+        max-width:350px;
+        height:auto;
+    }
+
+    .spotlight-grid{
+        grid-template-columns:1fr;
+    }
+
+    .bottom-section{
+        grid-template-columns:1fr;
+    }
+
+    .footer{
+        flex-direction:column;
+        text-align:center;
+        gap:20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">🏠 My Portfolio</div>
+
+        <div class="nav-links">
+            <a href="#">Projects</a>
+            <a href="#">Skills</a>
+            <a href="#">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-card">
+
+        <div class="profile-image">
+            <img src="profile.jpg" alt="Profile Picture">
+        </div>
+
+        <div class="hero-content">
+
+            <p class="tag">ASPIRING IT PROFESSIONAL</p>
+
+            <h1>
+                Pare Asheentei<br>
+                Jireh E.
+            </h1>
+
+            <p class="intro">
+                Aspiring IT professional passionate about technology,
+                communication, and creative digital work.
+            </p>
+
+            <div class="bio-title">Bio:</div>
+
+            <p class="bio-text">
+                Welcome to my personal portfolio! I am an aspiring IT
+                professional with a strong interest in web development,
+                programming, and networking. I'm eager to learn, build,
+                and grow in the field of technology while continuously
+                improving my skills and contributing to meaningful projects.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- SPOTLIGHT -->
+    <section class="spotlight-section">
+
+        <h2 class="spotlight-title">
+            <strong>Spotlight.</strong>
+            <span> Featured Projects & Frameworks.</span>
+        </h2>
+
+        <div class="spotlight-grid">
+
+            <!-- FORM -->
+            <div class="card form-card">
+
+                <label>Select Service</label>
+                <select>
+                    <option>-- Select One --</option>
+                </select>
+
+                <label>Project Type</label>
+                <select>
+                    <option>-- Select --</option>
+                </select>
+
+                <label>Target Date</label>
+                <input type="date">
+
+                <h4>Basic Information</h4>
+
+                <label>Full Name</label>
+                <input type="text">
+
+                <label>Email Address</label>
+                <input type="email">
+
+                <label>Last Name</label>
+                <input type="text">
+
+                <label>Additional Notes</label>
+                <textarea placeholder="Your details here..."></textarea>
+
+                <button>Send Request</button>
+
+            </div>
+
+            <!-- PROJECT -->
+            <div class="card project-card">
+
+                <p class="small-title">Project Highlight</p>
+
+                <h3>
+                    Java-Based<br>
+                    Inventory System
+                </h3>
+
+                <p>
+                    A desktop-based inventory management system developed using
+                    Java. It allows users to manage products, track stock,
+                    and generate reports efficiently.
+                </p>
+
+                <div class="slider-nav">
+                    <button>&lt;</button>
+                    <span>1 of 3</span>
+                    <button>&gt;</button>
+                </div>
+
+            </div>
+
+            <!-- CONTACT -->
+            <div class="card contact-card">
+
+                <p class="small-title">CONNECT WITH ME</p>
+
+                <h3>Contact Info</h3>
+
+                <div class="contact-item">📞 +63 919 601 0613</div>
+                <div class="contact-item">✉️ asheentei@gmail.com</div>
+                <div class="contact-item">🌐 Filipino</div>
+                <div class="contact-item">📍 Mabalacat City, Pampanga</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CREDENTIALS + FEEDBACK -->
+    <section class="bottom-section">
+
+        <div class="bottom-card credentials-card">
+
+            <h2>Credentials</h2>
+
+            <div class="skills-tags">
+                <span>HTML5</span>
+                <span>CSS3 Grid</span>
+                <span>JavaScript</span>
+                <span>Bootstrap</span>
+            </div>
+
+            <hr>
+
+            <h4>CERTIFICATIONS</h4>
+
+            <div class="certifications">
+
+                <div class="cert-card">
+                    <img src="images/itfplus.png" alt="ITF+">
+                </div>
+
+                <div class="cert-card">
+                    <img src="images/ccna.png" alt="CCNA">
+                </div>
+
+                <div class="cert-card">
+                    <img src="images/ccoa.png" alt="CCOA">
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="bottom-card feedback-card">
+
+            <h2>Order Feedback</h2>
+            <p>Submit review log directly.</p>
+
+            <div class="feedback-row">
+                <input type="text" placeholder="Order ID">
+                <input type="text" placeholder="Component">
+            </div>
+
+            <textarea placeholder="Type design review, UI notes, or sorting optimization critique here..."></textarea>
+
+            <div class="feedback-footer">
+
+                <div class="rating-group">
+                    <label>Rating:</label>
+
+                    <select>
+                        <option>★★★★★</option>
+                        <option>★★★★☆</option>
+                        <option>★★★☆☆</option>
+                        <option>★★☆☆☆</option>
+                        <option>★☆☆☆☆</option>
+                    </select>
+                </div>
+
+                <button>Submit Feedback Log</button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-left">
+            <h3>Pare Asheentei Jireh E.</h3>
+            <p>Copyright © 2025 All Rights Reserved.</p>
+        </div>
+
+        <div class="footer-right">
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+        </div>
+
+    </footer>
+
+</div>
+
+</body>
+</html>
